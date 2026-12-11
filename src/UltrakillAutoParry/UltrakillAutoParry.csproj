@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>UltrakillAutoParry</AssemblyName>
+    <RootNamespace>UltrakillAutoParry</RootNamespace>
+    <Version>1.1.0</Version>
+    <AssemblyVersion>1.1.0.0</AssemblyVersion>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>$(MSBuildThisFileDirectory)..\..\dist\</OutputPath>
+    <DebugType>none</DebugType>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <AutoGenerateBindingRedirects>false</AutoGenerateBindingRedirects>
+    <!-- Explicit -p:ULTRAKILL_DIR wins; fallback is a game folder next to this repository. -->
+    <UltrakillDir Condition="'$(ULTRAKILL_DIR)' != ''">$(ULTRAKILL_DIR)</UltrakillDir>
+    <UltrakillDir Condition="'$(ULTRAKILL_DIR)' == ''">$(MSBuildThisFileDirectory)..\..\ULTRAKILL</UltrakillDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net472"
+                      Version="1.0.3"
+                      PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx">
+      <HintPath>$(UltrakillDir)\BepInEx\core\BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(UltrakillDir)\ULTRAKILL_Data\Managed\Assembly-CSharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(UltrakillDir)\ULTRAKILL_Data\Managed\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(UltrakillDir)\ULTRAKILL_Data\Managed\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>$(UltrakillDir)\ULTRAKILL_Data\Managed\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.PhysicsModule">
+      <HintPath>$(UltrakillDir)\ULTRAKILL_Data\Managed\UnityEngine.PhysicsModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="RequireUltrakillDir" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(UltrakillDir)\ULTRAKILL_Data\Managed\Assembly-CSharp.dll')"
+           Text="ULTRAKILL_DIR is not set to a valid game root. Pass -p:ULTRAKILL_DIR=&quot;C:\Games\ULTRAKILL&quot; or create Directory.Build.props from the .example file." />
+  </Target>
+
+</Project>

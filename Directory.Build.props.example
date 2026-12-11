@@ -1,0 +1,13 @@
+<Project>
+  <!--
+    Copy this file to "Directory.Build.props" (which is git-ignored) and set the
+    path to your own ULTRAKILL game root - the folder that contains ULTRAKILL.exe,
+    BepInEx\, and ULTRAKILL_Data\.
+
+    You can also skip this file entirely and pass the property on the command line:
+      dotnet build -c Release -p:ULTRAKILL_DIR="C:\Games\ULTRAKILL"
+  -->
+  <PropertyGroup>
+    <ULTRAKILL_DIR Condition="'$(ULTRAKILL_DIR)' == ''">C:\Games\ULTRAKILL</ULTRAKILL_DIR>
+  </PropertyGroup>
+</Project>

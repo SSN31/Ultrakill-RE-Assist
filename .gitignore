@@ -1,0 +1,23 @@
+# Build output
+bin/
+obj/
+dist/
+.vs/
+.idea/
+*.user
+*.suo
+*.cache
+
+# Machine-specific MSBuild configuration (copy Directory.Build.props.example instead)
+Directory.Build.props
+
+# Never commit game or BepInEx proprietary binaries
+*.dll
+*.exe
+*.pdb
+*.mdb
+*.zip
+*.7z
+
+# Local notes / logs
+*.log
